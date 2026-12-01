@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Western New Mexico Open Technology Initiative</title>
+<meta name="description" content="A proposed regional program connecting practical computing, humanities, workforce education and community makerspaces.">
+<style>
+:root{--bg:#f5f2ea;--paper:#fffdf7;--ink:#171717;--muted:#65615a;--line:#cfc8ba;--accent:#315d55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,serif}main{max-width:900px;margin:auto;padding:42px 24px 72px}header,section{padding:25px 0;border-bottom:1px solid var(--line)}h1{font-size:clamp(32px,6vw,58px);line-height:1.05;letter-spacing:-.025em;margin:12px 0 18px}h2{font-size:25px;margin:0 0 12px}h3{font-size:20px;margin:0 0 8px}p{margin:0 0 12px}a{color:var(--accent);text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.tag{font:600 12px/1.4 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}.lede{font-size:21px;max-width:700px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card,.artifact{background:var(--paper);border:1px solid var(--line);padding:18px}.artifact{border-left:6px solid var(--accent)}code{font:600 16px ui-monospace,monospace;overflow-wrap:anywhere}small,.note{color:var(--muted)}summary{cursor:pointer;font-weight:bold}details{margin-top:14px}footer{padding-top:24px;font:14px/1.5 system-ui,sans-serif;color:var(--muted)}[hidden]{display:none!important}@media(max-width:640px){main{padding:24px 16px 48px}.grid{grid-template-columns:1fr}.lede{font-size:19px}}@media print{body{background:white}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="tag">Nerd Coffee LLC · Proposed community education initiative</div>
+<h1>Western New Mexico Open Technology Initiative</h1>
+<p class="lede">Practical computing, open-source collaboration and the humanities, connected through shared projects in Grants and Gallup.</p>
+<p class="note">An independent proposal by John Rigler. University, employer and makerspace participation is proposed, not confirmed.</p>
+</header>
+<section id="artifact" hidden>
+<div class="artifact" id="artifactCard">
+<div class="tag">Your physical / digital artifact</div>
+<p><code id="sticker"></code></p>
+<p>This randomly assigned identifier came from a printed QR label. The browser retains it in the URL fragment, without creating an account or publishing a blockchain transaction.</p>
+<details><summary>Why random identifiers?</summary>
+<p>Each label represents 64 bits. Four distinct labels can be combined in an agreed order into a 256-bit value for an experimental identifier. The same four labels in the same order reproduce the same value.</p>
+<p>Printed or shared labels are public information, not private keys, passwords or proof of ownership. No secure identity or wallet is created here.</p>
+</details>
+</div>
+</section>
+<section>
+<h2>Education and collaboration</h2>
+<div class="grid">
+<article class="card"><h3>Practical computing</h3><p>Introductory GitHub, Linux, Bash, AI-assisted programming, networking and decentralized systems. Students build working projects and document them in open repositories.</p></article>
+<article class="card"><h3>Humanities</h3><p>A proposed <em>Finnegans Wake</em> reading group explores language, memory and experimental literature. Academic credit would depend on university approval.</p><a href="../darkStar/preface.html">Read the Dark Star preface</a></article>
+<article class="card"><h3>Workforce development</h3><p>Short modular classes and potential employer-sponsored training and apprenticeships. Eligibility, reimbursement and scheduling would be negotiated with participating institutions.</p></article>
+<article class="card"><h3>Makerspaces and radio</h3><p>Shared experiments in electronics, physical computing, LoRa and mesh communications, with an emphasis on practical local projects and community participation.</p></article>
+</div>
+</section>
+<section>
+<h2>Explore the working technology</h2>
+<p>The projects below are independent experiments and examples of the proposed curriculum, not university-operated services.</p>
+<div class="grid">
+<article class="card"><h3>Chisel</h3><p>Read and preserve public ledger records and experiment with digital artifacts.</p><a href="../chisel/">Open Chisel</a> · <a href="https://github.com/johnrigler/chisel">Source</a></article>
+<article class="card"><h3>Mogwai</h3><p>A user-controlled interface for working with information, tools and distributed systems.</p><a href="../mogwai/">Open Mogwai</a> · <a href="https://github.com/johnrigler/mogwai">Source</a></article>
+</div>
+</section>
+<footer>John Rigler · Nerd Coffee LLC · <a href="../">Main site</a> · <a href="https://github.com/johnrigler">GitHub repositories</a></footer>
+</main>
+<script>
+(() => {
+  const id = location.hash.slice(1);
+  if (!/^[0-9a-f]{16}$/i.test(id)) return;
+  const canonical = id.toUpperCase();
+  document.getElementById("sticker").textContent = canonical;
+  document.getElementById("artifactCard").style.borderLeftColor = "#" + canonical.slice(0,6);
+  document.getElementById("artifact").hidden = false;
+})();
+</script>
+</body>
+</html>
